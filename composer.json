@@ -13,7 +13,8 @@
         "php": ">=8.2",
         "magento/framework": "^103.0",
         "magento/module-cms": "*",
-        "magento/module-sitemap": "*"
+        "magento/module-sitemap": "*",
+        "maxcode/module-core": "^1.0.11"
     },
     "autoload": {
         "files": [
