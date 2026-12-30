@@ -48,7 +48,7 @@ site*, ni sur la page elle-même.
 ## Installation
 
 ```bash
-composer require maxcode/module-sitemap-exclude-cms
+composer require "maxcode/module-sitemap-exclude-cms:*"
 bin/magento module:enable Maxcode_SitemapExcludeCms
 bin/magento setup:upgrade
 bin/magento setup:di:compile
