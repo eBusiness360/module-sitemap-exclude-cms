@@ -48,25 +48,21 @@ site*, ni sur la page elle-même.
 ## Installation
 
 ```bash
+bin/magento maintenance:enable
 composer require "maxcode/module-sitemap-exclude-cms:*"
-bin/magento module:enable Maxcode_SitemapExcludeCms
 bin/magento setup:upgrade
 bin/magento setup:di:compile
+bin/magento setup:static-content:deploy fr_FR en_US
 bin/magento cache:flush
+bin/magento maintenance:disable
 ```
 
-**Pourquoi `module:enable` d'abord ?** Le module ajoute une colonne (`cms_page.exclude_from_sitemap`)
-par le schéma déclaratif de Magento. `setup:upgrade` construit le schéma à partir des modules qu'il
-connaît au démarrage, or un module tout juste installé par Composer n'est pas encore listé dans
-`app/etc/config.php`. Sans `module:enable`, le premier `setup:upgrade` ne fait qu'enregistrer le module
-et un second passage est nécessaire pour créer la colonne. C'est la façon dont Magento charge sa liste
-de modules : cela vaut pour tout nouveau module qui embarque un `db_schema.xml` (constaté sur 2.4.8-p5).
-Vérifiez avec `bin/magento setup:db:status` : la réponse doit être « All modules are up to date ». Si
-`app/etc/config.php` liste déjà le module (par exemple parce qu'il est versionné et déployé avec lui),
-un seul `setup:upgrade` suffit.
+- **Mise à jour** : les mêmes commandes, avec `composer update "maxcode/*"` à la place de la ligne `composer require`.
+- Remplacez `fr_FR en_US` par les langues de votre boutique et de son administration.
+- Mode développeur : sautez `setup:di:compile` et `setup:static-content:deploy`.
 
-Aucun contenu statique à déployer : le module ajoute seulement un champ à un formulaire existant de
-l'administration.
+Le module ajoute une colonne (`cms_page.exclude_from_sitemap`), créée par `setup:upgrade`. Pour vérifier :
+`bin/magento setup:db:status` doit répondre « All modules are up to date ».
 
 Prérequis : Magento Open Source ou Adobe Commerce 2.4.x, PHP 8.2 ou supérieur.
 Testé sur Magento Open Source 2.4.8-p5 avec PHP 8.3.

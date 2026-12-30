@@ -45,24 +45,21 @@ page itself.
 ## Installation
 
 ```bash
+bin/magento maintenance:enable
 composer require "maxcode/module-sitemap-exclude-cms:*"
-bin/magento module:enable Maxcode_SitemapExcludeCms
 bin/magento setup:upgrade
 bin/magento setup:di:compile
+bin/magento setup:static-content:deploy fr_FR en_US
 bin/magento cache:flush
+bin/magento maintenance:disable
 ```
 
-**Why `module:enable` first?** The module adds a column (`cms_page.exclude_from_sitemap`) through
-Magento's declarative schema. `setup:upgrade` builds the schema from the modules it already knows
-when it starts, and a module that Composer has just installed is not yet listed in
-`app/etc/config.php`. Without `module:enable`, the first `setup:upgrade` only registers the module
-and a second run is needed to create the column. This is how Magento loads its module list, so it
-applies to any new module that ships a `db_schema.xml` (observed on 2.4.8-p5). Check the result with
-`bin/magento setup:db:status`: it must answer "All modules are up to date". If `app/etc/config.php`
-already lists the module (for instance because it is committed and deployed with it), a single
-`setup:upgrade` is enough.
+- **Update**: the same commands, with `composer update "maxcode/*"` instead of the `composer require` line.
+- Replace `fr_FR en_US` with the languages of your store and its admin.
+- Developer mode: skip `setup:di:compile` and `setup:static-content:deploy`.
 
-No static content to deploy: the module only adds a field to an existing admin form.
+The module adds a column (`cms_page.exclude_from_sitemap`), created by `setup:upgrade`. To check:
+`bin/magento setup:db:status` must answer "All modules are up to date".
 
 Requirements: Magento Open Source or Adobe Commerce 2.4.x, PHP 8.2 or later.
 Tested on Magento Open Source 2.4.8-p5 with PHP 8.3.
